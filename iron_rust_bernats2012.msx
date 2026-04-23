@@ -1,0 +1,89 @@
+[TITLE]
+Iron pipe corrosion model based on:
+Bernats et al. (2012) "Development of a iron pipe corrosion simulation model"
+
+[OPTIONS]
+AREA_UNITS  M2
+RATE_UNITS  DAY
+SOLVER      RK5
+TIMESTEP    300
+RTOL        1.0e-5
+ATOL        1.0e-7
+
+[SPECIES]
+; NOTE:
+; - These are wall species used as engineering indicators.
+; - Unit label uses MG due to MSX unit keywords; interpret values as g/m2 and g/m2/day
+;   according to the source paper equations.
+WALL    CRAVG   MG      ; average corrosion rate (g/m2/day)
+WALL    CRMAX   MG      ; maximum corrosion rate (1.8*CRAVG)
+WALL    MLOSS   MG      ; accumulated long-term corrosion mass (g/m2)
+WALL    MTOT    MG      ; total corrosion mass with 1st-year constant C (g/m2)
+
+[COEFFICIENTS]
+; ===== Model constants from paper Eq.(4)-(7) =====
+CONSTANT    VTH      0.1        ; flow regime threshold (m/s)
+CONSTANT    A1       2.7e9      ; 0.27*10^10
+CONSTANT    A2       6.5e9      ; 0.65*10^10
+CONSTANT    EA       6000       ; Arrhenius term numerator in exp(-EA/(273+T))
+CONSTANT    CLOW     635        ; first-year constant for v <= 0.1 m/s (g/m2)
+CONSTANT    CHIGH    785        ; first-year constant for v > 0.1 m/s (g/m2)
+CONSTANT    FMAX     1.8        ; max/avg factor from Fig.8
+
+; ===== Water chemistry / temperature inputs (default = WTP-B averages, Table 1) =====
+; Change globally or override per pipe in [PARAMETERS].
+PARAMETER   pH       7.57
+PARAMETER   Ca       63.36      ; mg/L
+PARAMETER   Alk      3.68       ; mmol/L (184 mg/L as CaCO3 -> 184/50)
+PARAMETER   Cl       3.36       ; mmol/L (119 mg/L as Cl- -> 119/35.45)
+PARAMETER   SO4      0.648      ; mmol/L (62.26 mg/L as SO4(2-) -> 62.26/96.06)
+PARAMETER   TempC    10.62      ; degC
+
+[TERMS]
+; Hydraulic variable U = velocity in user units (m/s when EPANET uses SI units)
+REG2        STEP(U - VTH)                      ; region-2: v > 0.1 m/s
+REG1        1 - REG2                           ; region-1: v <= 0.1 m/s
+
+RION        (Cl + 2*SO4)/Alk
+ARR         EXP(-EA/(273 + TempC))
+
+; Eq.(4), low-flow regime
+CR_V1       A1 * RION^0.4 * ARR / ((pH - 5) * Ca^0.2)
+; Eq.(5), high-flow regime
+CR_V2       A2 * RION^0.2 * ARR / (pH * Ca^0.1)
+
+; Validation correction functions (text + Eq.(6)/(7))
+X1          1.7*U + 1.2
+X2          0.82*U^(-0.22)
+
+CR_LONG     CR_V1*X1*REG1 + CR_V2*X2*REG2     ; g/m2/day
+CFIRST      CLOW*REG1 + CHIGH*REG2            ; g/m2
+
+[PIPE]
+FORMULA     CRAVG   CR_LONG
+FORMULA     CRMAX   FMAX*CR_LONG
+RATE        MLOSS   CR_LONG
+FORMULA     MTOT    MLOSS + CFIRST
+
+[TANK]
+; No tank corrosion kinetics in this paper model
+
+[PARAMETERS]
+; Optional per-pipe override examples:
+; PIPE  P_101   pH      <value>
+; PIPE  P_101   Ca      <value_mg_per_L>
+; PIPE  P_101   Alk     <value_mmol_per_L>
+; PIPE  P_101   Cl      <value_mmol_per_L>
+; PIPE  P_101   SO4     <value_mmol_per_L>
+; PIPE  P_101   TempC   <value_degC>
+
+[QUALITY]
+GLOBAL      MLOSS   0.0
+
+[REPORT]
+NODES   NONE
+LINKS   ALL
+SPECIE  CRAVG   YES  6
+SPECIE  CRMAX   YES  6
+SPECIE  MLOSS   YES  6
+SPECIE  MTOT    YES  6

@@ -1,0 +1,29 @@
+# Engines to exclude from repository upload
+EPANET2.2-2.2.0/
+epanet-msx-dev/
+
+# Test data categories and archived scratch data
+textsample/
+tmp_test_from_response/
+_archive/
+api_jobs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.trae/
+
+# Common intermediate runtime artifacts
+**/run/
+**/output/
+*.msxbin
+*.hyd
+model.out
+model.rpt
+*.tmp
+
+# Known root-level temporary binaries
+smb0_0
+smb0_2
+so74_0
+so74_2
