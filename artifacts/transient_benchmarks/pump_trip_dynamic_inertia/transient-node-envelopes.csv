@@ -1,0 +1,3 @@
+node_id,tp_id,min_head_m,min_head_time_s,max_head_m,max_head_time_s,min_pressure_pa,min_pressure_time_s,max_pressure_pa,max_pressure_time_s
+N1,,100.0,0.0,100.0,0.0,1081990.0,0.0,1081990.0,0.0
+N2,,36.65665150386798,3.0,229.83430067710816,1.6,460803.9514704069,3.0,2355229.5447351625,1.6

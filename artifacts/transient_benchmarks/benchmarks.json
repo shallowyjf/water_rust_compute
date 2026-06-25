@@ -1,0 +1,1120 @@
+{
+  "cases": {
+    "instant_valve_joukowsky": {
+      "summary": {
+        "duration_s": 0.2,
+        "dt_s": 0.1,
+        "steps": 2,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 0,
+        "segment_count": 10,
+        "max_pressure_pa": 1705942.4229095865,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 0.1,
+        "min_pressure_pa": 1081990.0,
+        "min_pressure_node_id": "N1",
+        "min_pressure_time_s": 0.0,
+        "warning_count": 0,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "joukowsky_peak",
+          "name": "joukowsky_peak",
+          "passed": true,
+          "node_id": "N2",
+          "expected_pressure_pa": 1718609.7723675813,
+          "actual_pressure_pa": 1705942.4229095865,
+          "absolute_error_pa": -12667.349457994802,
+          "relative_error_pct": -0.7370695582944394,
+          "expected_delta_head_m": 64.91715033855408
+        },
+        {
+          "type": "wave_arrival_time",
+          "name": "wave_arrival_time",
+          "passed": true,
+          "expected_time_s": 0.1,
+          "actual_time_s": 0.1,
+          "absolute_error_s": 0.0
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 0,
+        "engineering_check_count": 1,
+        "reverse_flow_count": 0,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 0,
+        "cavitation_row_count": 0,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "pressure_clamp",
+        "rejoin_model": "blend",
+        "row_count": 0,
+        "location_count": 0,
+        "max_head_deficit_m": 0.0,
+        "max_cavity_volume_m3": 0.0,
+        "total_cavity_volume_time_m3s": 0.0,
+        "formed_count": 0,
+        "collapse_count": 0,
+        "endpoint_formed_count": 0,
+        "endpoint_collapse_count": 0,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 0,
+        "rejoin_event_count": 0,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 0.0
+      },
+      "mass_balance_summary": {
+        "row_count": 2,
+        "max_global_residual_m3": 0.02450255435002887,
+        "cumulative_absolute_global_residual_m3": 0.024502554350028877,
+        "max_global_relative_error_pct": 33.333333333333336,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 0.0
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "fast_valve_closure",
+          "severity": "warning",
+          "target": "L1",
+          "duration_s": 0.0,
+          "message": "Valve closure is very fast; pressure surge risk is high."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\instant_valve_joukowsky\\transient-report.json"
+      }
+    },
+    "slow_valve_closure_pressure_bound": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 0,
+        "segment_count": 20,
+        "max_pressure_pa": 5603437.448779939,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 4.05,
+        "min_pressure_pa": 2339.0000000000146,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 4.4,
+        "warning_count": 1,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "pressure_bound",
+          "name": "pressure_bound",
+          "passed": true,
+          "node_id": "N2",
+          "actual_max_pressure_pa": 5603437.448779939,
+          "actual_min_pressure_pa": 2339.0000000000146,
+          "max_pressure_pa": 6500000.0,
+          "min_pressure_pa": 2339.0
+        },
+        {
+          "type": "cavitation_clamp",
+          "name": "cavitation_clamp",
+          "passed": true,
+          "node_id": "N2",
+          "vapor_pressure_pa": 2339.0,
+          "actual_min_pressure_pa": 2339.0000000000146,
+          "absolute_error_pa": 1.4551915228366852e-11,
+          "cavitation_row_count": 98,
+          "min_row_count": 1
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 1,
+        "engineering_check_count": 2,
+        "reverse_flow_count": 13,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 11,
+        "cavitation_row_count": 98,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "pressure_clamp",
+        "rejoin_model": "blend",
+        "row_count": 98,
+        "location_count": 11,
+        "max_head_deficit_m": 128.75052243028486,
+        "max_cavity_volume_m3": 0.010334761601863772,
+        "total_cavity_volume_time_m3s": 0.012664461006859473,
+        "formed_count": 0,
+        "collapse_count": 0,
+        "endpoint_formed_count": 0,
+        "endpoint_collapse_count": 0,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 11,
+        "rejoin_event_count": 0,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 0.0
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.020648907730625863,
+        "cumulative_absolute_global_residual_m3": 0.23754638404067782,
+        "max_global_relative_error_pct": 52.21063235442408,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 0.0
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "reverse_flow",
+          "severity": "warning",
+          "device_id": "valve_close:L1:1",
+          "time_s": 4.4,
+          "message": "Reverse flow occurred at a monitored device."
+        },
+        {
+          "type": "vapor_pressure_risk",
+          "severity": "critical",
+          "node_id": "N2",
+          "min_pressure_pa": 2339.0000000000146,
+          "time_s": 4.4,
+          "message": "Minimum pressure is below or near vapor pressure threshold."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\slow_valve_closure_pressure_bound\\transient-report.json"
+      }
+    },
+    "pump_trip_dynamic_inertia": {
+      "summary": {
+        "duration_s": 3.0,
+        "dt_s": 0.05,
+        "steps": 60,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 0,
+        "segment_count": 20,
+        "max_pressure_pa": 2355229.5447351625,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 1.6,
+        "min_pressure_pa": 460803.9514704069,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 3.0,
+        "warning_count": 0,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "flow_reduction",
+          "name": "flow_reduction",
+          "passed": true,
+          "link_id": "L1",
+          "initial_flow_m3s": 0.25,
+          "actual_min_abs_flow_m3s": 0.18598479770540757,
+          "max_final_flow_m3s": 0.2
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 0,
+        "engineering_check_count": 1,
+        "reverse_flow_count": 0,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 0,
+        "cavitation_row_count": 0,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "pressure_clamp",
+        "rejoin_model": "blend",
+        "row_count": 0,
+        "location_count": 0,
+        "max_head_deficit_m": 0.0,
+        "max_cavity_volume_m3": 0.0,
+        "total_cavity_volume_time_m3s": 0.0,
+        "formed_count": 0,
+        "collapse_count": 0,
+        "endpoint_formed_count": 0,
+        "endpoint_collapse_count": 0,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 0,
+        "rejoin_event_count": 0,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 0.0
+      },
+      "mass_balance_summary": {
+        "row_count": 60,
+        "max_global_residual_m3": 0.0003125000000000003,
+        "cumulative_absolute_global_residual_m3": 0.0003125000000000605,
+        "max_global_relative_error_pct": 33.33333333333333,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 0.0
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "fast_pump_trip",
+          "severity": "warning",
+          "target": "L1",
+          "inertia_time_s": 1.0,
+          "message": "Pump speed decays quickly; downsurge risk is high."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-report.json"
+      }
+    },
+    "relief_valve_pressure_cap": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 1,
+        "segment_count": 20,
+        "max_pressure_pa": 2552987.5,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 2.35,
+        "min_pressure_pa": 101832.779698068,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 0.05,
+        "warning_count": 0,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "pressure_bound",
+          "name": "pressure_bound",
+          "passed": true,
+          "node_id": "N2",
+          "actual_max_pressure_pa": 2552987.5,
+          "actual_min_pressure_pa": 101832.779698068,
+          "max_pressure_pa": 2552987.500001,
+          "min_pressure_pa": null
+        },
+        {
+          "type": "protection_activation",
+          "name": "protection_activation",
+          "passed": true,
+          "device_id": null,
+          "active_count": 39,
+          "min_active_count": 1,
+          "max_abs_flow_m3s": 2.0,
+          "min_max_abs_flow_m3s": 0.0
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 0,
+        "engineering_check_count": 0,
+        "reverse_flow_count": 0,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 0,
+        "cavitation_row_count": 0,
+        "protection_active_count": 39,
+        "relief_open_count": 39,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "pressure_clamp",
+        "rejoin_model": "blend",
+        "row_count": 0,
+        "location_count": 0,
+        "max_head_deficit_m": 0.0,
+        "max_cavity_volume_m3": 0.0,
+        "total_cavity_volume_time_m3s": 0.0,
+        "formed_count": 0,
+        "collapse_count": 0,
+        "endpoint_formed_count": 0,
+        "endpoint_collapse_count": 0,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 0,
+        "rejoin_event_count": 0,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 0.0
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.08666637435989503,
+        "cumulative_absolute_global_residual_m3": 3.1878141575391608,
+        "max_global_relative_error_pct": 985.2307856862321,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 0.0
+      },
+      "protection_summary": {
+        "device_count": 1,
+        "active_count": 39,
+        "relief_open_count": 39,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 2.0
+      },
+      "protection_envelopes": [
+        {
+          "device_id": "relief_valve:N2:1",
+          "kind": "relief_valve",
+          "node_id": "N2",
+          "tp_id": null,
+          "active_count": 39,
+          "first_active_time_s": 2.35,
+          "max_abs_flow_m3s": 2.0,
+          "max_abs_flow_time_s": 2.45,
+          "min_node_head_m": 0.051779119074097935,
+          "max_node_head_m": 250.0,
+          "final_tank_head_m": null,
+          "final_tank_level_m": null
+        }
+      ],
+      "engineering_checks": [],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\relief_valve_pressure_cap\\transient-report.json"
+      }
+    },
+    "air_valve_vacuum_limit": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 1,
+        "segment_count": 20,
+        "max_pressure_pa": 5603437.448779939,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 4.05,
+        "min_pressure_pa": 101325.0,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 4.4,
+        "warning_count": 0,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "pressure_bound",
+          "name": "pressure_bound",
+          "passed": true,
+          "node_id": "N2",
+          "actual_max_pressure_pa": 5603437.448779939,
+          "actual_min_pressure_pa": 101325.0,
+          "max_pressure_pa": null,
+          "min_pressure_pa": 101324.999999
+        },
+        {
+          "type": "protection_activation",
+          "name": "protection_activation",
+          "passed": true,
+          "device_id": null,
+          "active_count": 13,
+          "min_active_count": 1,
+          "max_abs_flow_m3s": 2.0,
+          "min_max_abs_flow_m3s": 0.0
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 0,
+        "engineering_check_count": 1,
+        "reverse_flow_count": 13,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 0,
+        "cavitation_row_count": 0,
+        "protection_active_count": 13,
+        "relief_open_count": 0,
+        "air_admission_count": 13,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": false,
+        "model": "none",
+        "rejoin_model": "blend",
+        "row_count": 0,
+        "location_count": 0,
+        "max_head_deficit_m": 0.0,
+        "max_cavity_volume_m3": 0.0,
+        "total_cavity_volume_time_m3s": 0.0,
+        "formed_count": 0,
+        "collapse_count": 0,
+        "endpoint_formed_count": 0,
+        "endpoint_collapse_count": 0,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 0,
+        "rejoin_event_count": 0,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 0.0
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.0807721846590519,
+        "cumulative_absolute_global_residual_m3": 0.9822876275898043,
+        "max_global_relative_error_pct": 56.71696152243886,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 0.0
+      },
+      "protection_summary": {
+        "device_count": 1,
+        "active_count": 13,
+        "relief_open_count": 0,
+        "air_admission_count": 13,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 2.0
+      },
+      "protection_envelopes": [
+        {
+          "device_id": "air_valve:N2:1",
+          "kind": "air_valve",
+          "node_id": "N2",
+          "tp_id": null,
+          "active_count": 13,
+          "first_active_time_s": 4.4,
+          "max_abs_flow_m3s": 2.0,
+          "max_abs_flow_time_s": 4.45,
+          "min_node_head_m": 0.0,
+          "max_node_head_m": 561.0593269648595,
+          "final_tank_head_m": null,
+          "final_tank_level_m": null
+        }
+      ],
+      "engineering_checks": [
+        {
+          "type": "reverse_flow",
+          "severity": "warning",
+          "device_id": "valve_close:L1:1",
+          "time_s": 4.4,
+          "message": "Reverse flow occurred at a monitored device."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\air_valve_vacuum_limit\\transient-report.json"
+      }
+    },
+    "pump_trip_dvcm_lifecycle": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 0,
+        "segment_count": 20,
+        "max_pressure_pa": 2353751.0419049133,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 2.5,
+        "min_pressure_pa": 2339.0000000000146,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 3.45,
+        "warning_count": 1,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "cavitation_lifecycle",
+          "name": "cavitation_lifecycle",
+          "passed": true,
+          "formed_count": 12,
+          "min_formed_count": 1,
+          "collapse_count": 12,
+          "min_collapse_count": 1,
+          "endpoint_formed_count": 1,
+          "min_endpoint_formed_count": 0,
+          "node_formed_count": 0,
+          "min_node_formed_count": 0,
+          "node_collapse_count": 0,
+          "min_node_collapse_count": 0,
+          "max_cavity_volume_m3": 0.023029605764718228,
+          "min_max_cavity_volume_m3": 1e-06
+        },
+        {
+          "type": "mass_balance",
+          "name": "mass_balance",
+          "passed": true,
+          "max_global_residual_m3": 0.002881326014386415,
+          "allowed_global_residual_m3": 0.01,
+          "max_junction_residual_m3s": 0.0,
+          "allowed_junction_residual_m3s": 1e-09,
+          "max_cavity_continuity_residual_m3": 2.083701050245579e-18,
+          "allowed_cavity_continuity_residual_m3": 1e-12
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 1,
+        "engineering_check_count": 3,
+        "reverse_flow_count": 29,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 12,
+        "cavitation_row_count": 174,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "dvcm",
+        "rejoin_model": "blend",
+        "row_count": 174,
+        "location_count": 12,
+        "max_head_deficit_m": 8.359979259895495,
+        "max_cavity_volume_m3": 0.023029605764718228,
+        "total_cavity_volume_time_m3s": 0.0313916219017509,
+        "formed_count": 12,
+        "collapse_count": 12,
+        "endpoint_formed_count": 1,
+        "endpoint_collapse_count": 1,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 12,
+        "rejoin_event_count": 12,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 377144.2522207579
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.002881326014386415,
+        "cumulative_absolute_global_residual_m3": 0.006038958734371102,
+        "max_global_relative_error_pct": 33.333333332645836,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 2.083701050245579e-18
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "fast_pump_trip",
+          "severity": "warning",
+          "target": "L1",
+          "inertia_time_s": 1.0,
+          "message": "Pump speed decays quickly; downsurge risk is high."
+        },
+        {
+          "type": "reverse_flow",
+          "severity": "warning",
+          "device_id": "pump_trip:L1:1",
+          "time_s": 3.45,
+          "message": "Reverse flow occurred at a monitored device."
+        },
+        {
+          "type": "vapor_pressure_risk",
+          "severity": "critical",
+          "node_id": "N2",
+          "min_pressure_pa": 2339.0000000000146,
+          "time_s": 3.45,
+          "message": "Minimum pressure is below or near vapor pressure threshold."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_lifecycle\\transient-report.json"
+      }
+    },
+    "pump_trip_dvcm_rejoin_limited": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 2,
+        "link_count": 1,
+        "protection_device_count": 0,
+        "segment_count": 20,
+        "max_pressure_pa": 2353751.0419049133,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 2.5,
+        "min_pressure_pa": 2339.0000000000146,
+        "min_pressure_node_id": "N2",
+        "min_pressure_time_s": 3.45,
+        "warning_count": 1,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "cavitation_lifecycle",
+          "name": "cavitation_lifecycle",
+          "passed": true,
+          "formed_count": 15,
+          "min_formed_count": 1,
+          "collapse_count": 15,
+          "min_collapse_count": 1,
+          "endpoint_formed_count": 2,
+          "min_endpoint_formed_count": 0,
+          "node_formed_count": 0,
+          "min_node_formed_count": 0,
+          "node_collapse_count": 0,
+          "min_node_collapse_count": 0,
+          "max_cavity_volume_m3": 0.021584444947774076,
+          "min_max_cavity_volume_m3": 1e-06
+        },
+        {
+          "type": "rejoin_pressure_bound",
+          "name": "rejoin_pressure_bound",
+          "passed": true,
+          "rejoin_model": "joukowsky_limited",
+          "rejoin_event_count": 15,
+          "min_rejoin_event_count": 1,
+          "rejoin_impulse_count": 15,
+          "min_rejoin_impulse_count": 1,
+          "max_rejoin_delta_head_m": 30.0,
+          "min_rejoin_delta_head_m": 1e-06,
+          "allowed_rejoin_delta_head_m": 30.000000001,
+          "max_rejoin_pressure_pa": 1143262.1580643933,
+          "allowed_rejoin_pressure_pa": Infinity
+        },
+        {
+          "type": "mass_balance",
+          "name": "mass_balance",
+          "passed": true,
+          "max_global_residual_m3": 0.0036154958559048438,
+          "allowed_global_residual_m3": 0.01,
+          "max_junction_residual_m3s": 0.0,
+          "allowed_junction_residual_m3s": 1e-09,
+          "max_cavity_continuity_residual_m3": 2.083701050245579e-18,
+          "allowed_cavity_continuity_residual_m3": 1e-12
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 1,
+        "engineering_check_count": 3,
+        "reverse_flow_count": 26,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 12,
+        "cavitation_row_count": 175,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "dvcm",
+        "rejoin_model": "joukowsky_limited",
+        "row_count": 175,
+        "location_count": 12,
+        "max_head_deficit_m": 194.0029334335111,
+        "max_cavity_volume_m3": 0.021584444947774076,
+        "total_cavity_volume_time_m3s": 0.02737049120673405,
+        "formed_count": 15,
+        "collapse_count": 15,
+        "endpoint_formed_count": 2,
+        "endpoint_collapse_count": 2,
+        "node_formed_count": 0,
+        "node_collapse_count": 0,
+        "max_active_cavity_count": 12,
+        "rejoin_event_count": 15,
+        "rejoin_impulse_count": 15,
+        "limited_rejoin_count": 12,
+        "max_rejoin_delta_head_m": 30.0,
+        "max_rejoin_raw_delta_head_m": 204.2162977681035,
+        "max_rejoin_pressure_pa": 1143262.1580643933
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.0036154958559048438,
+        "cumulative_absolute_global_residual_m3": 0.026544043549541447,
+        "max_global_relative_error_pct": 210.52154393820905,
+        "max_junction_residual_m3s": 0.0,
+        "max_cavity_continuity_residual_m3": 2.083701050245579e-18
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "fast_pump_trip",
+          "severity": "warning",
+          "target": "L1",
+          "inertia_time_s": 1.0,
+          "message": "Pump speed decays quickly; downsurge risk is high."
+        },
+        {
+          "type": "reverse_flow",
+          "severity": "warning",
+          "device_id": "pump_trip:L1:1",
+          "time_s": 3.45,
+          "message": "Reverse flow occurred at a monitored device."
+        },
+        {
+          "type": "vapor_pressure_risk",
+          "severity": "critical",
+          "node_id": "N2",
+          "min_pressure_pa": 2339.0000000000146,
+          "time_s": 3.45,
+          "message": "Minimum pressure is below or near vapor pressure threshold."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dvcm_rejoin_limited\\transient-report.json"
+      }
+    },
+    "junction_dvcm_lifecycle": {
+      "summary": {
+        "duration_s": 5.0,
+        "dt_s": 0.05,
+        "steps": 100,
+        "event_count": 1,
+        "node_count": 3,
+        "link_count": 2,
+        "protection_device_count": 0,
+        "segment_count": 20,
+        "max_pressure_pa": 2353751.0419049133,
+        "max_pressure_node_id": "N2",
+        "max_pressure_time_s": 2.5,
+        "min_pressure_pa": 2339.0000000000146,
+        "min_pressure_node_id": "J",
+        "min_pressure_time_s": 3.9000000000000004,
+        "warning_count": 2,
+        "cfl": {
+          "method": "wave_speed_adjustment",
+          "min_nominal_cfl": 1.0,
+          "max_nominal_cfl": 1.0
+        }
+      },
+      "validation_summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "validation_metrics": [
+        {
+          "type": "cavitation_lifecycle",
+          "name": "cavitation_lifecycle",
+          "passed": true,
+          "formed_count": 12,
+          "min_formed_count": 2,
+          "collapse_count": 12,
+          "min_collapse_count": 2,
+          "endpoint_formed_count": 1,
+          "min_endpoint_formed_count": 1,
+          "node_formed_count": 1,
+          "min_node_formed_count": 1,
+          "node_collapse_count": 1,
+          "min_node_collapse_count": 1,
+          "max_cavity_volume_m3": 0.023057449198866688,
+          "min_max_cavity_volume_m3": 0.0
+        },
+        {
+          "type": "mass_balance",
+          "name": "mass_balance",
+          "passed": true,
+          "max_global_residual_m3": 0.0028578756402385126,
+          "allowed_global_residual_m3": 0.005,
+          "max_junction_residual_m3s": 1.3877787807814457e-16,
+          "allowed_junction_residual_m3s": 1e-09,
+          "max_cavity_continuity_residual_m3": 2.6020852139652106e-18,
+          "allowed_cavity_continuity_residual_m3": 1e-12
+        }
+      ],
+      "risk_summary": {
+        "low_pressure_warning_count": 2,
+        "engineering_check_count": 3,
+        "reverse_flow_count": 29,
+        "check_valve_closed_count": 0,
+        "cavitation_location_count": 12,
+        "cavitation_row_count": 174,
+        "protection_active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0
+      },
+      "cavitation_summary": {
+        "enabled": true,
+        "model": "dvcm",
+        "rejoin_model": "blend",
+        "row_count": 174,
+        "location_count": 12,
+        "max_head_deficit_m": 8.359979259895438,
+        "max_cavity_volume_m3": 0.023057449198866688,
+        "total_cavity_volume_time_m3s": 0.03141055950504367,
+        "formed_count": 12,
+        "collapse_count": 12,
+        "endpoint_formed_count": 1,
+        "endpoint_collapse_count": 1,
+        "node_formed_count": 1,
+        "node_collapse_count": 1,
+        "max_active_cavity_count": 12,
+        "rejoin_event_count": 12,
+        "rejoin_impulse_count": 0,
+        "limited_rejoin_count": 0,
+        "max_rejoin_delta_head_m": 0.0,
+        "max_rejoin_raw_delta_head_m": 0.0,
+        "max_rejoin_pressure_pa": 373721.29492967913
+      },
+      "mass_balance_summary": {
+        "row_count": 100,
+        "max_global_residual_m3": 0.0028578756402385126,
+        "cumulative_absolute_global_residual_m3": 0.006055845292519929,
+        "max_global_relative_error_pct": 33.333333332645836,
+        "max_junction_residual_m3s": 1.3877787807814457e-16,
+        "max_cavity_continuity_residual_m3": 2.6020852139652106e-18
+      },
+      "protection_summary": {
+        "device_count": 0,
+        "active_count": 0,
+        "relief_open_count": 0,
+        "air_admission_count": 0,
+        "tank_exchange_count": 0,
+        "max_abs_flow_m3s": 0.0
+      },
+      "protection_envelopes": [],
+      "engineering_checks": [
+        {
+          "type": "fast_pump_trip",
+          "severity": "warning",
+          "target": "L2",
+          "inertia_time_s": 1.0,
+          "message": "Pump speed decays quickly; downsurge risk is high."
+        },
+        {
+          "type": "reverse_flow",
+          "severity": "warning",
+          "device_id": "pump_trip:L2:1",
+          "time_s": 3.45,
+          "message": "Reverse flow occurred at a monitored device."
+        },
+        {
+          "type": "vapor_pressure_risk",
+          "severity": "critical",
+          "node_id": "J",
+          "min_pressure_pa": 2339.0000000000146,
+          "time_s": 3.9000000000000004,
+          "message": "Minimum pressure is below or near vapor pressure threshold."
+        }
+      ],
+      "files": {
+        "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-node-timeseries.csv",
+        "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-link-timeseries.csv",
+        "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-node-envelopes.csv",
+        "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-link-envelopes.csv",
+        "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-profiles.csv",
+        "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-device-timeseries.csv",
+        "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-device-envelopes.csv",
+        "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-protection-timeseries.csv",
+        "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-protection-envelopes.csv",
+        "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-cavitation.csv",
+        "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-mass-balance.csv",
+        "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\junction_dvcm_lifecycle\\transient-report.json"
+      }
+    }
+  },
+  "totals": {
+    "case_count": 8,
+    "validation_total": 16,
+    "validation_failed": 0
+  }
+}

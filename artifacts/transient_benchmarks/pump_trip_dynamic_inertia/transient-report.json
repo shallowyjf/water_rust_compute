@@ -1,0 +1,210 @@
+{
+  "summary": {
+    "duration_s": 3.0,
+    "dt_s": 0.05,
+    "steps": 60,
+    "event_count": 1,
+    "node_count": 2,
+    "link_count": 1,
+    "protection_device_count": 0,
+    "segment_count": 20,
+    "max_pressure_pa": 2355229.5447351625,
+    "max_pressure_node_id": "N2",
+    "max_pressure_time_s": 1.6,
+    "min_pressure_pa": 460803.9514704069,
+    "min_pressure_node_id": "N2",
+    "min_pressure_time_s": 3.0,
+    "warning_count": 0,
+    "cfl": {
+      "method": "wave_speed_adjustment",
+      "min_nominal_cfl": 1.0,
+      "max_nominal_cfl": 1.0
+    }
+  },
+  "node_envelopes": [
+    {
+      "node_id": "N1",
+      "tp_id": null,
+      "min_head_m": 100.0,
+      "min_head_time_s": 0.0,
+      "max_head_m": 100.0,
+      "max_head_time_s": 0.0,
+      "min_pressure_pa": 1081990.0,
+      "min_pressure_time_s": 0.0,
+      "max_pressure_pa": 1081990.0,
+      "max_pressure_time_s": 0.0
+    },
+    {
+      "node_id": "N2",
+      "tp_id": null,
+      "min_head_m": 36.65665150386798,
+      "min_head_time_s": 3.0,
+      "max_head_m": 229.83430067710816,
+      "max_head_time_s": 1.6,
+      "min_pressure_pa": 460803.9514704069,
+      "min_pressure_time_s": 3.0,
+      "max_pressure_pa": 2355229.5447351625,
+      "max_pressure_time_s": 1.6
+    }
+  ],
+  "link_envelopes": [
+    {
+      "link_id": "L1",
+      "tp_id": 1001,
+      "kind": "pump",
+      "min_flow_m3s": -0.18598479770540757,
+      "min_flow_time_s": 2.5,
+      "max_flow_m3s": 0.25,
+      "max_flow_time_s": 0.0,
+      "min_velocity_mps": -0.9472127966323779,
+      "min_velocity_time_s": 2.5,
+      "max_velocity_mps": 1.2732395447351628,
+      "max_velocity_time_s": 0.0,
+      "min_start_pressure_pa": 1081990.0,
+      "max_start_pressure_pa": 1081990.0,
+      "min_end_pressure_pa": 460803.9514704069,
+      "max_end_pressure_pa": 2355229.5447351625
+    }
+  ],
+  "device_envelopes": [
+    {
+      "device_id": "pump_trip:L1:1",
+      "event_type": "pump_trip",
+      "kind": "pump",
+      "link_id": "L1",
+      "tp_id": 1001,
+      "min_flow_m3s": 0.0,
+      "min_flow_time_s": 1.6,
+      "max_flow_m3s": 0.25,
+      "max_flow_time_s": 0.0,
+      "max_abs_dp_pa": 1273239.5447351625,
+      "max_abs_dp_time_s": 1.6,
+      "check_valve_closed_time_s": null
+    }
+  ],
+  "protection_envelopes": [],
+  "profiles": {
+    "profile_links": [
+      "L1"
+    ],
+    "profile_interval_s": 3.0,
+    "row_count": 42
+  },
+  "events": [
+    {
+      "type": "pump_trip",
+      "target": "L1",
+      "start_s": 0.0,
+      "duration_s": 3.0,
+      "speed_curve": {
+        "mode": "dynamic_inertia",
+        "inertia_time_s": 1.0,
+        "initial_speed_ratio": 1.0,
+        "final_speed_ratio": 0.0
+      },
+      "check_valve": {
+        "mode": "reverse_flow_close"
+      }
+    }
+  ],
+  "event_timeline": [
+    {
+      "type": "pump_trip",
+      "target": "L1",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0
+    }
+  ],
+  "risk_summary": {
+    "low_pressure_warning_count": 0,
+    "engineering_check_count": 1,
+    "reverse_flow_count": 0,
+    "check_valve_closed_count": 0,
+    "cavitation_location_count": 0,
+    "cavitation_row_count": 0,
+    "protection_active_count": 0,
+    "relief_open_count": 0,
+    "air_admission_count": 0,
+    "tank_exchange_count": 0
+  },
+  "cavitation_summary": {
+    "enabled": true,
+    "model": "pressure_clamp",
+    "rejoin_model": "blend",
+    "row_count": 0,
+    "location_count": 0,
+    "max_head_deficit_m": 0.0,
+    "max_cavity_volume_m3": 0.0,
+    "total_cavity_volume_time_m3s": 0.0,
+    "formed_count": 0,
+    "collapse_count": 0,
+    "endpoint_formed_count": 0,
+    "endpoint_collapse_count": 0,
+    "node_formed_count": 0,
+    "node_collapse_count": 0,
+    "max_active_cavity_count": 0,
+    "rejoin_event_count": 0,
+    "rejoin_impulse_count": 0,
+    "limited_rejoin_count": 0,
+    "max_rejoin_delta_head_m": 0.0,
+    "max_rejoin_raw_delta_head_m": 0.0,
+    "max_rejoin_pressure_pa": 0.0
+  },
+  "protection_summary": {
+    "device_count": 0,
+    "active_count": 0,
+    "relief_open_count": 0,
+    "air_admission_count": 0,
+    "tank_exchange_count": 0,
+    "max_abs_flow_m3s": 0.0
+  },
+  "mass_balance_summary": {
+    "row_count": 60,
+    "max_global_residual_m3": 0.0003125000000000003,
+    "cumulative_absolute_global_residual_m3": 0.0003125000000000605,
+    "max_global_relative_error_pct": 33.33333333333333,
+    "max_junction_residual_m3s": 0.0,
+    "max_cavity_continuity_residual_m3": 0.0
+  },
+  "engineering_checks": [
+    {
+      "type": "fast_pump_trip",
+      "severity": "warning",
+      "target": "L1",
+      "inertia_time_s": 1.0,
+      "message": "Pump speed decays quickly; downsurge risk is high."
+    }
+  ],
+  "validation_summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "validation_metrics": [
+    {
+      "type": "flow_reduction",
+      "name": "flow_reduction",
+      "passed": true,
+      "link_id": "L1",
+      "initial_flow_m3s": 0.25,
+      "actual_min_abs_flow_m3s": 0.18598479770540757,
+      "max_final_flow_m3s": 0.2
+    }
+  ],
+  "warnings": [],
+  "files": {
+    "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-node-timeseries.csv",
+    "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-link-timeseries.csv",
+    "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-node-envelopes.csv",
+    "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-link-envelopes.csv",
+    "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-profiles.csv",
+    "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-device-timeseries.csv",
+    "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-device-envelopes.csv",
+    "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-protection-timeseries.csv",
+    "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-protection-envelopes.csv",
+    "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-cavitation.csv",
+    "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-mass-balance.csv",
+    "report_json": "D:\\work\\transient water\\artifacts\\transient_benchmarks\\pump_trip_dynamic_inertia\\transient-report.json"
+  }
+}

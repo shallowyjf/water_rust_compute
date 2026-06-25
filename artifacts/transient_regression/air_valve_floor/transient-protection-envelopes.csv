@@ -1,0 +1,2 @@
+device_id,kind,node_id,tp_id,active_count,first_active_time_s,max_abs_flow_m3s,max_abs_flow_time_s,min_node_head_m,max_node_head_m,final_tank_head_m,final_tank_level_m
+air_valve:N2:1,air_valve,N2,,13,4.4,2.0,4.45,0.0,531.9314011803092,,

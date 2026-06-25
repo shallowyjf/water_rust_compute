@@ -1,0 +1,2 @@
+device_id,kind,node_id,tp_id,active_count,first_active_time_s,max_abs_flow_m3s,max_abs_flow_time_s,min_node_head_m,max_node_head_m,final_tank_head_m,final_tank_level_m
+relief_valve:N2:1,relief_valve,N2,,39,2.35,2.0,2.45,0.05064660091190376,250.0,,

@@ -1,0 +1,2 @@
+device_id,event_type,kind,link_id,tp_id,min_flow_m3s,min_flow_time_s,max_flow_m3s,max_flow_time_s,max_abs_dp_pa,max_abs_dp_time_s,check_valve_closed_time_s
+valve_close:L1:1,valve_close,valve,L1,1001,-0.43431178106255514,4.5,0.7636483300025434,2.0500000000000003,4521447.448779939,4.05,

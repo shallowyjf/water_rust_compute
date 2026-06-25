@@ -1,0 +1,2 @@
+device_id,kind,node_id,tp_id,active_count,first_active_time_s,max_abs_flow_m3s,max_abs_flow_time_s,min_node_head_m,max_node_head_m,final_tank_head_m,final_tank_level_m
+surge_tank:N2:1,surge_tank,N2,,100,0.05,1.0,0.75,6.158207641395017,211.98198725917126,98.03994177746505,98.03994177746505

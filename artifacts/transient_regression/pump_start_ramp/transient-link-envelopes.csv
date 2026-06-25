@@ -1,0 +1,2 @@
+link_id,tp_id,kind,min_flow_m3s,min_flow_time_s,max_flow_m3s,max_flow_time_s,min_velocity_mps,min_velocity_time_s,max_velocity_mps,max_velocity_time_s,min_start_pressure_pa,max_start_pressure_pa,min_end_pressure_pa,max_end_pressure_pa
+L1,1001,pump,-0.20079024363246512,1.55,0.3906318556287512,4.5,-1.0226163135594493,1.55,1.989471704079212,4.5,1081990.0,1081990.0,2339.0000000000146,2340556.229094314

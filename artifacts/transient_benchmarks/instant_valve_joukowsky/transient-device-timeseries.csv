@@ -1,0 +1,4 @@
+time_s,device_id,event_type,kind,link_id,tp_id,boundary,opening,conductance_factor,loss_coefficient,speed_ratio,pump_head_m,flow_m3s,head_start_m,head_end_m,pressure_start_pa,pressure_end_pa,check_valve_closed,reverse_flow
+0.0,valve_close:L1:1,valve_close,valve,L1,1001,end,0.0,0.0001,20000000.0,,,0.5,100.0,100.0,1081990.0,1081990.0,False,False
+0.1,valve_close:L1:1,valve_close,valve,L1,1001,end,0.0,0.0001,20000000.0,,,0.0099489129994227,100.0,163.62544017677664,1081990.0,1705942.4229095865,False,False
+0.2,valve_close:L1:1,valve_close,valve,L1,1001,end,0.0,0.0001,20000000.0,,,0.0099489129994227,100.0,163.62544017677664,1081990.0,1705942.4229095865,False,False

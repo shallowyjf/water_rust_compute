@@ -1,0 +1,214 @@
+{
+  "summary": {
+    "duration_s": 5.0,
+    "dt_s": 0.05,
+    "steps": 100,
+    "event_count": 1,
+    "node_count": 2,
+    "link_count": 1,
+    "protection_device_count": 1,
+    "segment_count": 20,
+    "max_pressure_pa": 5317790.0753848795,
+    "max_pressure_node_id": "N2",
+    "max_pressure_time_s": 4.05,
+    "min_pressure_pa": 101325.0,
+    "min_pressure_node_id": "N2",
+    "min_pressure_time_s": 4.4,
+    "warning_count": 0,
+    "cfl": {
+      "method": "wave_speed_adjustment",
+      "min_nominal_cfl": 1.0,
+      "max_nominal_cfl": 1.0
+    }
+  },
+  "node_envelopes": [
+    {
+      "node_id": "N1",
+      "tp_id": null,
+      "min_head_m": 100.0,
+      "min_head_time_s": 0.0,
+      "max_head_m": 100.0,
+      "max_head_time_s": 0.0,
+      "min_pressure_pa": 1081990.0,
+      "min_pressure_time_s": 0.0,
+      "max_pressure_pa": 1081990.0,
+      "max_pressure_time_s": 0.0
+    },
+    {
+      "node_id": "N2",
+      "tp_id": null,
+      "min_head_m": 0.0,
+      "min_head_time_s": 4.4,
+      "max_head_m": 531.9314011803092,
+      "max_head_time_s": 4.05,
+      "min_pressure_pa": 101325.0,
+      "min_pressure_time_s": 4.4,
+      "max_pressure_pa": 5317790.0753848795,
+      "max_pressure_time_s": 4.05
+    }
+  ],
+  "link_envelopes": [
+    {
+      "link_id": "L1",
+      "tp_id": 1001,
+      "kind": "pipe",
+      "min_flow_m3s": -0.6990406765920232,
+      "min_flow_time_s": 4.55,
+      "max_flow_m3s": 0.7295959888497446,
+      "max_flow_time_s": 2.5500000000000003,
+      "min_velocity_mps": -3.560184931261551,
+      "min_velocity_time_s": 4.55,
+      "max_velocity_mps": 3.715801858734599,
+      "max_velocity_time_s": 2.5500000000000003,
+      "min_start_pressure_pa": 1081990.0,
+      "max_start_pressure_pa": 1081990.0,
+      "min_end_pressure_pa": 101325.0,
+      "max_end_pressure_pa": 5317790.0753848795
+    }
+  ],
+  "device_envelopes": [
+    {
+      "device_id": "valve_close:L1:1",
+      "event_type": "valve_close",
+      "kind": "valve",
+      "link_id": "L1",
+      "tp_id": 1001,
+      "min_flow_m3s": -0.382647273342606,
+      "min_flow_time_s": 4.5,
+      "max_flow_m3s": 0.7353643679097625,
+      "max_flow_time_s": 2.0500000000000003,
+      "max_abs_dp_pa": 4235800.0753848795,
+      "max_abs_dp_time_s": 4.05,
+      "check_valve_closed_time_s": null
+    }
+  ],
+  "protection_envelopes": [
+    {
+      "device_id": "air_valve:N2:1",
+      "kind": "air_valve",
+      "node_id": "N2",
+      "tp_id": null,
+      "active_count": 13,
+      "first_active_time_s": 4.4,
+      "max_abs_flow_m3s": 2.0,
+      "max_abs_flow_time_s": 4.45,
+      "min_node_head_m": 0.0,
+      "max_node_head_m": 531.9314011803092,
+      "final_tank_head_m": null,
+      "final_tank_level_m": null
+    }
+  ],
+  "profiles": {
+    "profile_links": [
+      "L1"
+    ],
+    "profile_interval_s": 5.0,
+    "row_count": 42
+  },
+  "events": [
+    {
+      "type": "valve_close",
+      "target": "L1",
+      "start_s": 0.5,
+      "duration_s": 2.0,
+      "opening_curve": {
+        "mode": "linear",
+        "initial_opening": 1.0,
+        "final_opening": 0.0
+      },
+      "loss_curve": {
+        "mode": "default_gate_valve"
+      }
+    }
+  ],
+  "event_timeline": [
+    {
+      "type": "valve_close",
+      "target": "L1",
+      "start_s": 0.5,
+      "end_s": 2.5,
+      "duration_s": 2.0
+    }
+  ],
+  "risk_summary": {
+    "low_pressure_warning_count": 0,
+    "engineering_check_count": 1,
+    "reverse_flow_count": 13,
+    "check_valve_closed_count": 0,
+    "cavitation_location_count": 0,
+    "cavitation_row_count": 0,
+    "protection_active_count": 13,
+    "relief_open_count": 0,
+    "air_admission_count": 13,
+    "tank_exchange_count": 0
+  },
+  "cavitation_summary": {
+    "enabled": false,
+    "model": "none",
+    "rejoin_model": "blend",
+    "row_count": 0,
+    "location_count": 0,
+    "max_head_deficit_m": 0.0,
+    "max_cavity_volume_m3": 0.0,
+    "total_cavity_volume_time_m3s": 0.0,
+    "formed_count": 0,
+    "collapse_count": 0,
+    "endpoint_formed_count": 0,
+    "endpoint_collapse_count": 0,
+    "node_formed_count": 0,
+    "node_collapse_count": 0,
+    "max_active_cavity_count": 0,
+    "rejoin_event_count": 0,
+    "rejoin_impulse_count": 0,
+    "limited_rejoin_count": 0,
+    "max_rejoin_delta_head_m": 0.0,
+    "max_rejoin_raw_delta_head_m": 0.0,
+    "max_rejoin_pressure_pa": 0.0
+  },
+  "protection_summary": {
+    "device_count": 1,
+    "active_count": 13,
+    "relief_open_count": 0,
+    "air_admission_count": 13,
+    "tank_exchange_count": 0,
+    "max_abs_flow_m3s": 2.0
+  },
+  "mass_balance_summary": {
+    "row_count": 100,
+    "max_global_residual_m3": 0.08322896926274122,
+    "cumulative_absolute_global_residual_m3": 1.0019119492254636,
+    "max_global_relative_error_pct": 59.268529009477966,
+    "max_junction_residual_m3s": 0.0,
+    "max_cavity_continuity_residual_m3": 0.0
+  },
+  "engineering_checks": [
+    {
+      "type": "reverse_flow",
+      "severity": "warning",
+      "device_id": "valve_close:L1:1",
+      "time_s": 4.4,
+      "message": "Reverse flow occurred at a monitored device."
+    }
+  ],
+  "validation_summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  },
+  "validation_metrics": [],
+  "warnings": [],
+  "files": {
+    "node_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-node-timeseries.csv",
+    "link_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-link-timeseries.csv",
+    "node_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-node-envelopes.csv",
+    "link_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-link-envelopes.csv",
+    "profiles_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-profiles.csv",
+    "device_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-device-timeseries.csv",
+    "device_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-device-envelopes.csv",
+    "protection_timeseries_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-protection-timeseries.csv",
+    "protection_envelopes_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-protection-envelopes.csv",
+    "cavitation_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-cavitation.csv",
+    "mass_balance_csv": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-mass-balance.csv",
+    "report_json": "D:\\work\\transient water\\artifacts\\transient_regression\\air_valve_floor\\transient-report.json"
+  }
+}

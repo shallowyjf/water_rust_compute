@@ -19,6 +19,80 @@ def _save_json(path: Path, data: Dict[str, Any]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _extract_request_from_response(base_response: Dict[str, Any]) -> Dict[str, Any]:
+    if "calculate_param" in base_response and isinstance(base_response.get("calculate_param"), dict):
+        return base_response
+    if "payload" in base_response and isinstance(base_response.get("payload"), dict):
+        payload = base_response.get("payload", {})
+        if isinstance(payload.get("calculate_param"), dict):
+            return base_response
+
+    candidate_keys = ("request_data", "request", "origin_request")
+    for key in candidate_keys:
+        candidate = base_response.get(key)
+        if not isinstance(candidate, dict):
+            continue
+        if "calculate_param" in candidate and isinstance(candidate.get("calculate_param"), dict):
+            return candidate
+        if "payload" in candidate and isinstance(candidate.get("payload"), dict):
+            payload = candidate.get("payload", {})
+            if isinstance(payload.get("calculate_param"), dict):
+                return candidate
+
+    raise ValueError(
+        "request data not found in response json; expected one of: "
+        "response.calculate_param, response.payload.calculate_param, "
+        "response.request_data.calculate_param, response.request.calculate_param, "
+        "response.origin_request.calculate_param"
+    )
+
+
+def _extract_hyd_file_from_response(base_response: Dict[str, Any], base_dir: Path) -> Optional[Path]:
+    candidates: List[Any] = []
+    candidates.extend(
+        [
+            base_response.get("hyd_file"),
+            base_response.get("hydraulic_file"),
+            base_response.get("hydraulics_file"),
+            base_response.get("hydraulic_result_file"),
+        ]
+    )
+    result = base_response.get("result")
+    if isinstance(result, dict):
+        candidates.extend(
+            [
+                result.get("hyd_file"),
+                result.get("hydraulic_file"),
+                result.get("hydraulics_file"),
+                result.get("hydraulic_result_file"),
+            ]
+        )
+        hydraulic = result.get("hydraulic")
+        if isinstance(hydraulic, dict):
+            candidates.extend(
+                [
+                    hydraulic.get("hyd_file"),
+                    hydraulic.get("hydraulic_file"),
+                    hydraulic.get("hydraulics_file"),
+                    hydraulic.get("hydraulic_result_file"),
+                    hydraulic.get("file"),
+                    hydraulic.get("path"),
+                ]
+            )
+
+    for raw in candidates:
+        if not raw:
+            continue
+        p = Path(str(raw))
+        if not p.is_absolute():
+            p = (base_dir / p).resolve()
+        else:
+            p = p.resolve()
+        if p.exists():
+            return p
+    return None
+
+
 def _to_int(value: Any, default: int) -> int:
     try:
         v = int(float(value))
@@ -106,7 +180,8 @@ def _run_msx(
     hyd_step_seconds: int,
     simulate_steps: int,
     prefix: str,
-) -> Tuple[Path, Path, Path]:
+    hyd_file: Optional[Path] = None,
+) -> Tuple[Path, Path, Path, str]:
     wn = wntr.network.WaterNetworkModel(str(model_inp))
     wn.options.time.hydraulic_timestep = hyd_step_seconds
     wn.options.time.quality_timestep = hyd_step_seconds
@@ -127,7 +202,12 @@ def _run_msx(
     msx.ENopen(str(msx_inp), str(msx_rpt), str(msx_out))
     try:
         msx.MSXopen(str(msx_compat))
-        msx.MSXsolveH()
+        hyd_mode = "recomputed"
+        if hyd_file is not None:
+            msx.MSXusehydfile(str(hyd_file))
+            hyd_mode = "response_hyd_file"
+        else:
+            msx.MSXsolveH()
         msx.MSXinit(1)
         msx.MSXsolveQ()
         msx.MSXsaveoutfile(str(msx_bin))
@@ -136,7 +216,7 @@ def _run_msx(
     finally:
         msx.ENclose()
 
-    return msx_inp, msx_bin, msx_rpt
+    return msx_inp, msx_bin, msx_rpt, hyd_mode
 
 
 def _extract_and_export_msx(
@@ -266,7 +346,7 @@ def run_rust_pipeline(
         simulate_steps = _to_int(calc_cfg.get("hydraulic_simulate_steps"), 24)
     simulate_steps = max(simulate_steps, 1)
 
-    msx_inp, msx_bin, msx_rpt = _run_msx(
+    msx_inp, msx_bin, msx_rpt, hyd_mode = _run_msx(
         model_inp=run_dir / "model.inp",
         msx_src=msx_path,
         run_dir=run_dir,
@@ -291,6 +371,7 @@ def run_rust_pipeline(
         "msx_bin": str(msx_bin),
         "hydraulic_time_step_s": hyd_step_seconds,
         "simulate_steps": simulate_steps,
+        "hydraulic_mode": hyd_mode,
         **rust_data["summary"],
     }
     rust_summary_path = output_dir / f"{calc_id}-rust-summary.json"
@@ -308,7 +389,7 @@ def run_rust_pipeline(
 
 
 def run_rust_pipeline_from_response(
-    request_path: Path,
+    request_path: Optional[Path],
     response_in_path: Path,
     response_path: Path,
     msx_path: Path,
@@ -316,15 +397,29 @@ def run_rust_pipeline_from_response(
     output_dir: Path,
     hyd_step_seconds_override: Optional[int] = None,
     simulate_steps_override: Optional[int] = None,
+    require_response_hydraulics: bool = False,
 ) -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    req = _load_json(request_path)
     base_response = _load_json(response_in_path)
+    if request_path is None:
+        req = _extract_request_from_response(base_response)
+    else:
+        req = _load_json(request_path)
+    hyd_file = _extract_hyd_file_from_response(base_response, response_in_path.parent.resolve())
+    if require_response_hydraulics and hyd_file is None:
+        raise ValueError(
+            "response hyd file not found; provide hyd file path in response "
+            "(hyd_file/hydraulic_file or result.hydraulic.path)"
+        )
     epanet_adapter.build_epanet_input(req, run_dir / "model.inp", run_dir / "meta.json")
     meta = _load_json(run_dir / "meta.json")
-    calc_id = str(req.get("calculate_id") or base_response.get("calculate_id") or request_path.stem)
+    calc_id = str(
+        req.get("calculate_id")
+        or base_response.get("calculate_id")
+        or (request_path.stem if request_path is not None else response_in_path.stem)
+    )
 
     # Direct-from-response mode defaults to a 1-hour MSX run.
     hyd_step_seconds = hyd_step_seconds_override if hyd_step_seconds_override is not None else 3600
@@ -332,13 +427,14 @@ def run_rust_pipeline_from_response(
     hyd_step_seconds = max(int(hyd_step_seconds), 1)
     simulate_steps = max(int(simulate_steps), 1)
 
-    msx_inp, msx_bin, msx_rpt = _run_msx(
+    msx_inp, msx_bin, msx_rpt, hyd_mode = _run_msx(
         model_inp=run_dir / "model.inp",
         msx_src=msx_path,
         run_dir=run_dir,
         hyd_step_seconds=hyd_step_seconds,
         simulate_steps=simulate_steps,
         prefix=calc_id,
+        hyd_file=hyd_file,
     )
 
     rust_data = _extract_and_export_msx(
@@ -357,6 +453,8 @@ def run_rust_pipeline_from_response(
         "msx_bin": str(msx_bin),
         "hydraulic_time_step_s": hyd_step_seconds,
         "simulate_steps": simulate_steps,
+        "hydraulic_mode": hyd_mode,
+        "hydraulic_file": str(hyd_file) if hyd_file is not None else None,
         **rust_data["summary"],
     }
     rust_summary_path = output_dir / f"{calc_id}-rust-summary.json"

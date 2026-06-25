@@ -1,0 +1,1 @@
+time_s,device_id,kind,node_id,tp_id,active,node_head_m,node_pressure_pa,flow_leave_m3s,relief_flow_m3s,air_flow_m3s,set_head_m,open_head_m,tank_head_m,tank_level_m

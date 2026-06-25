@@ -22,13 +22,14 @@ DEFAULT_DLL = _env_path(
 )
 DEFAULT_MSX = _env_path("RUST_MSX_PATH", r"d:\work\transient water\iron_rust_bernats2012.msx")
 DEFAULT_WORK_ROOT = _env_path("RUST_API_WORK_ROOT", r"d:\work\transient water\api_jobs")
+DEFAULT_HYD_STEP_SECONDS = 3600
+DEFAULT_SIMULATE_STEPS = 1
 
 
 class RustCalcRequest(BaseModel):
-    request_data: Dict[str, Any] = Field(..., description="与 12152-request.json 同结构")
-    hydraulic_time_step_seconds: Optional[int] = Field(None, description="覆盖时间步(s)")
-    simulate_steps: Optional[int] = Field(None, description="覆盖模拟步数")
-    save_response_as: Optional[str] = Field(None, description="可选：在输出目录落盘的响应文件名")
+    calculate_id: str = Field(..., description="计算ID")
+    calculate_config: Dict[str, Any] = Field(default_factory=dict, description="计算配置")
+    calculate_param: Dict[str, Any] = Field(..., description="网络参数")
 
 
 class RustCalcResponse(BaseModel):
@@ -42,6 +43,17 @@ class RustCalcResponse(BaseModel):
 
 
 app = FastAPI(title="EPANET + MSX Rust From Request API", version="1.0.0")
+
+
+def _apply_default_calc_config(req_data: Dict[str, Any]) -> Dict[str, Any]:
+    calc_cfg = req_data.get("calculate_config")
+    if not isinstance(calc_cfg, dict):
+        calc_cfg = {}
+        req_data["calculate_config"] = calc_cfg
+    # API 默认计算为 1 小时后 1 个数据点。
+    calc_cfg["hydraulic_time_step"] = 1
+    calc_cfg["hydraulic_simulate_steps"] = 1
+    return req_data
 
 
 @app.get("/health")
@@ -62,7 +74,8 @@ def calculate_rust(payload: RustCalcRequest) -> RustCalcResponse:
     if not DEFAULT_MSX.exists():
         raise HTTPException(status_code=500, detail=f"MSX model not found: {DEFAULT_MSX}")
 
-    req_data = payload.request_data
+    payload_data = payload.model_dump() if hasattr(payload, "model_dump") else payload.dict()
+    req_data = _apply_default_calc_config(payload_data)
     calc_id = str(req_data.get("calculate_id", "unknown"))
     now = datetime.now().strftime("%Y%m%d_%H%M%S")
     job_id = f"{calc_id}_{now}_{uuid4().hex[:8]}"
@@ -83,17 +96,13 @@ def calculate_rust(payload: RustCalcRequest) -> RustCalcResponse:
             msx_path=DEFAULT_MSX,
             run_dir=run_dir,
             output_dir=output_dir,
-            hyd_step_seconds_override=payload.hydraulic_time_step_seconds,
-            simulate_steps_override=payload.simulate_steps,
+            hyd_step_seconds_override=DEFAULT_HYD_STEP_SECONDS,
+            simulate_steps_override=DEFAULT_SIMULATE_STEPS,
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"calculation failed: {exc}") from exc
 
     response_data = json.loads(response_path.read_text(encoding="utf-8"))
-    save_path: Optional[Path] = None
-    if payload.save_response_as:
-        save_path = output_dir / payload.save_response_as
-        save_path.write_text(json.dumps(response_data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     return RustCalcResponse(
         code=1,
@@ -101,7 +110,7 @@ def calculate_rust(payload: RustCalcRequest) -> RustCalcResponse:
         calculate_id=calc_id,
         job_id=job_id,
         work_dir=str(job_dir),
-        response_file=str(save_path) if save_path else str(response_path),
+        response_file=str(response_path),
         result=response_data.get("result", {}),
     )
 
